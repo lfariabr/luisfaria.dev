@@ -57,9 +57,19 @@ whether someone already has a linked PR, and how active the maintainers
 are. Don't write any code yet.
 ```
 
-![Fig 1 - Same agent, two prompts](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/n6rn0c8t2m4smjudf9xf.png)
+```mermaid
+flowchart LR
+    T["I open-source my<br/>pull-up timer"] --> G["tag issues<br/>good first issue"]
+    G --> S["a stranger's PR,<br/>made with a cloud agent,<br/>gets merged"]
+    S --> Q{"where can I help<br/>in return?"}
+    Q --> P1["prompt #1<br/>based on my stack"]
+    P1 --> R1["repos that look like mine,<br/>none I've ever used"]
+    Q --> P2["prompt #2<br/>something I use on my project"]
+    P2 --> R2["my project's package.json<br/>top of the list: mssql"]
+```
 
 *Fig 1 - Same agent, two prompts. Only the second one pointed at code I actually run.*
+*Image on dev.to: [Fig 1 - Same agent, two prompts](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/n6rn0c8t2m4smjudf9xf.png)*
 
 ## The human part: checking for other people's work
 
@@ -94,9 +104,26 @@ The maintainer raised a point I hadn't considered: someone's code out there migh
 
 It was merged on 4 November with a "welcome!", and shipped in `mssql` 12.7.14.
 
-![Fig 2 - Who did what on the first PR](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/tbwm4u95m9crgaskqr4k.png)
+```mermaid
+sequenceDiagram
+    participant Me
+    participant Agent as Cloud agent
+    participant M as Maintainer
+    Me->>Agent: go ahead with #1770
+    Agent->>Agent: failing tests, then the fix
+    Agent->>Agent: lint + 286 unit tests
+    Agent-->>Me: can't fork upstream for you
+    Me->>Me: fork tediousjs/node-mssql
+    Agent->>Me: branch pushed, draft PR #1952
+    Me->>Me: review every line
+    Me->>M: ready for review
+    M-->>Me: someone may match on the exact message
+    Me->>M: original text kept, word for word
+    M-->>Me: merged, "welcome!" (12.7.14)
+```
 
 *Fig 2 - Who did what on the first PR. The agent did the typing; the fork, the review and the conversation were mine.*
+*Image on dev.to: [Fig 2 - Who did what on the first PR](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/tbwm4u95m9crgaskqr4k.png)*
 
 ## "Where else can I help?"
 
@@ -104,9 +131,20 @@ After the merge, I left a comment: I use this library in a self-hosted app at a 
 
 The maintainer pointed me to **#1933 and #1935**, the same two issues I'd skipped because of the related PRs. With the maintainer's blessing, and the codes they wanted written in the issue, they were no longer a risk of stepping on someone's toes.
 
-![Fig 3 - The four issues the agent found](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/vc1krt04fmamz4strd3h.png)
+```mermaid
+flowchart TD
+    A["agent suggests<br/>#1933 + #1935"] --> B["related PRs open:<br/>I skip them"]
+    B --> C["agent looks again:<br/>#1770 + #1837"]
+    C --> D["#1770 becomes PR #1952<br/>merged, 12.7.14"]
+    D --> E["I ask: where else<br/>can I help?"]
+    E --> F["maintainer points to<br/>#1933 + #1935"]
+    F --> G["PR #1954<br/>merged, 12.7.16"]
+    C --> H["#1837 waits for<br/>the maintainer's notes"]
+    G --> H
+```
 
 *Fig 3 - The four issues the agent found turned into my whole roadmap, including the two I skipped.*
+*Image on dev.to: [Fig 3 - The four issues the agent found](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/vc1krt04fmamz4strd3h.png)*
 
 ## Contribution 2: no more TypeError (#1954)
 
