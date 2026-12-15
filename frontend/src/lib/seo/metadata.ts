@@ -1,4 +1,5 @@
-const DEFAULT_OG_IMAGE = 'https://luisfaria.dev/og-default.png';
+// The generated site-wide card (app/opengraph-image.tsx), for pages whose content has no image.
+const DEFAULT_OG_IMAGE = 'https://luisfaria.dev/opengraph-image';
 
 export function stripMarkdown(input: string): string {
   return input.replace(/[#*_`\n]/g, ' ').replace(/\s+/g, ' ').trim();
