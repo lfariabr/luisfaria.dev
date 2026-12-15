@@ -22,6 +22,5 @@ export const defaultMetadata: Metadata = {
     card: 'summary_large_image',
     title: 'Luis Faria | Senior Software Engineer',
     description: 'Ten years of shipping software that real people depend on.',
-    creator: '@luisfariabr',
   },
 }

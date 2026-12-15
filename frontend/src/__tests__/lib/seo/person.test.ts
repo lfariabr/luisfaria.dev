@@ -9,7 +9,7 @@ import { ABOUT_PROFILE_LD, PERSON_ID, PERSON_LD, WEBSITE_LD } from '@/lib/seo/pe
 describe('Person JSON-LD', () => {
   it('links the profiles the site links to, including the real LinkedIn handle', () => {
     expect(PERSON_LD.sameAs).toEqual(expect.arrayContaining([SOCIALS.github, SOCIALS.linkedin, SOCIALS.devto]));
-    expect(PERSON_LD.sameAs.join(' ')).not.toContain('linkedin.com/in/luisfariabr');
+    expect(PERSON_LD.sameAs.join(' ')).not.toContain('luisfariabr');
   });
 
   it('gives location, employer and university', () => {

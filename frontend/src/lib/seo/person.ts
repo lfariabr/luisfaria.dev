@@ -52,7 +52,7 @@ export const PERSON_LD = {
     name: 'Torrens University Australia',
   },
   knowsAbout: [...new Set(KNOWS_ABOUT)],
-  sameAs: [SOCIALS.github, SOCIALS.linkedin, SOCIALS.devto, 'https://x.com/luisfariabr'],
+  sameAs: [SOCIALS.github, SOCIALS.linkedin, SOCIALS.devto],
 };
 
 export const WEBSITE_LD = {
