@@ -22,3 +22,6 @@ export function sanitizeJsonLd(data: unknown): string {
     .replace(/>/g, '\\u003e')
     .replace(/&/g, '\\u0026');
 }
+
+/** og:locale for every page. A route that sets its own `openGraph` replaces the root one, so it must repeat this. */
+export const OG_LOCALE = 'en_AU';

@@ -10,22 +10,23 @@ import { CASE_STUDIES } from '@/content/caseStudies';
 
 const BASE_URL = 'https://luisfaria.dev';
 /**
- * When each page's content last changed (the last commit to the page or the
- * content file it renders). Bump the date in the same PR that changes the copy,
- * so crawlers see a real change instead of one date for the whole site.
+ * When each page last changed: the newest commit to its page file, its route
+ * layout, or the content file it renders (`git log -1 --format=%cs -- <files>`).
+ * Site-wide chrome doesn't count. Bump the date in the same PR that changes the
+ * page, so crawlers see a real change instead of one date for the whole site.
  */
 const LAST_MODIFIED = {
-  '/': '2026-11-17',
-  '/work': '2026-11-02',
-  '/about': '2026-11-17',
-  '/timeline': '2026-11-02',
-  '/contact': '2026-11-14',
-  '/projects': '2026-11-02',
-  '/articles': '2026-11-02',
-  '/privacy': '2026-11-02',
-  '/terms': '2026-11-02',
+  '/': '2026-12-15',
+  '/work': '2026-12-15',
+  '/about': '2026-12-15',
+  '/timeline': '2026-08-16',
+  '/contact': '2026-11-17',
+  '/projects': '2026-10-05',
+  '/articles': '2026-10-05',
+  '/privacy': '2026-03-04',
+  '/terms': '2026-03-04',
   /** Every /work/[slug] page renders from content/caseStudies.ts. */
-  caseStudies: '2026-11-02',
+  caseStudies: '2026-12-15',
 } as const;
 
 function lastModified(key: keyof typeof LAST_MODIFIED): Date {
