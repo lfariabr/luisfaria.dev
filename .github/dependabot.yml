@@ -13,3 +13,17 @@ updates:
       - dependency-name: redis
     labels:
       - dependencies
+
+  # Node base images in the Dockerfiles (#540). Majors are ignored so the images
+  # stay on the 24 LTS line; moving to a new major is a decision, not a bump.
+  - package-ecosystem: docker
+    directories:
+      - /backend
+      - /frontend
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
+    labels:
+      - dependencies
