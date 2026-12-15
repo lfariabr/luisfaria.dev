@@ -9,9 +9,28 @@ import type { Project } from '@/lib/graphql/types/project.types';
 import { CASE_STUDIES } from '@/content/caseStudies';
 
 const BASE_URL = 'https://luisfaria.dev';
-const STATIC_LAST_MODIFIED = new Date('2026-03-03T00:00:00.000Z');
-// Pages introduced after STATIC_LAST_MODIFIED carry their own ship date.
-const ABOUT_LAST_MODIFIED = new Date('2026-08-15T00:00:00.000Z');
+/**
+ * When each page's content last changed (the last commit to the page or the
+ * content file it renders). Bump the date in the same PR that changes the copy,
+ * so crawlers see a real change instead of one date for the whole site.
+ */
+const LAST_MODIFIED = {
+  '/': '2026-11-17',
+  '/work': '2026-11-02',
+  '/about': '2026-11-17',
+  '/timeline': '2026-11-02',
+  '/contact': '2026-11-14',
+  '/projects': '2026-11-02',
+  '/articles': '2026-11-02',
+  '/privacy': '2026-11-02',
+  '/terms': '2026-11-02',
+  /** Every /work/[slug] page renders from content/caseStudies.ts. */
+  caseStudies: '2026-11-02',
+} as const;
+
+function lastModified(key: keyof typeof LAST_MODIFIED): Date {
+  return new Date(`${LAST_MODIFIED[key]}T00:00:00.000Z`);
+}
 
 function safeDate(value: string): Date {
   const d = new Date(value);
@@ -19,52 +38,52 @@ function safeDate(value: string): Date {
 }
 
 const staticRoutes: MetadataRoute.Sitemap = [
-  { url: BASE_URL, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'daily', priority: 1 },
+  { url: BASE_URL, lastModified: lastModified('/'), changeFrequency: 'daily', priority: 1 },
   {
     url: `${BASE_URL}/work`,
-    lastModified: STATIC_LAST_MODIFIED,
+    lastModified: lastModified('/work'),
     changeFrequency: 'weekly',
     priority: 0.9,
   },
   {
     url: `${BASE_URL}/about`,
-    lastModified: ABOUT_LAST_MODIFIED,
+    lastModified: lastModified('/about'),
     changeFrequency: 'monthly',
     priority: 0.8,
   },
   {
     url: `${BASE_URL}/timeline`,
-    lastModified: ABOUT_LAST_MODIFIED,
+    lastModified: lastModified('/timeline'),
     changeFrequency: 'monthly',
     priority: 0.6,
   },
   {
     url: `${BASE_URL}/contact`,
-    lastModified: ABOUT_LAST_MODIFIED,
+    lastModified: lastModified('/contact'),
     changeFrequency: 'yearly',
     priority: 0.6,
   },
   {
     url: `${BASE_URL}/projects`,
-    lastModified: STATIC_LAST_MODIFIED,
+    lastModified: lastModified('/projects'),
     changeFrequency: 'weekly',
     priority: 0.8,
   },
   {
     url: `${BASE_URL}/articles`,
-    lastModified: STATIC_LAST_MODIFIED,
+    lastModified: lastModified('/articles'),
     changeFrequency: 'weekly',
     priority: 0.8,
   },
   {
     url: `${BASE_URL}/privacy`,
-    lastModified: STATIC_LAST_MODIFIED,
+    lastModified: lastModified('/privacy'),
     changeFrequency: 'yearly',
     priority: 0.3,
   },
   {
     url: `${BASE_URL}/terms`,
-    lastModified: STATIC_LAST_MODIFIED,
+    lastModified: lastModified('/terms'),
     changeFrequency: 'yearly',
     priority: 0.3,
   },
@@ -103,7 +122,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const caseStudyRoutes: MetadataRoute.Sitemap = CASE_STUDIES.map((cs) => ({
     url: `${BASE_URL}/work/${cs.slug}`,
-    lastModified: ABOUT_LAST_MODIFIED,
+    lastModified: lastModified('caseStudies'),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));

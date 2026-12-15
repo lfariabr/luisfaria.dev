@@ -15,7 +15,7 @@ export const defaultMetadata: Metadata = {
     description: 'Ten years of shipping software that real people depend on.',
     url: siteUrl,
     siteName: 'Luis Faria',
-    locale: 'en_US',
+    locale: 'en_AU',
     type: 'website',
   },
   twitter: {

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { WorkWithSection } from '@/components/sections/WorkWithSection';
 import { ABOUT_BIO, SOCIALS, POSITIONING } from '@/content/profile';
 import { sanitizeJsonLd } from '@/lib/seo/metadata';
+import { ABOUT_PROFILE_LD } from '@/lib/seo/person';
 
 export const metadata: Metadata = {
   title: 'About - Luis Faria',
@@ -14,22 +15,12 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://luisfaria.dev/about' },
 };
 
-const personLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Luis Faria',
-  jobTitle: 'Senior Software Engineer',
-  url: 'https://luisfaria.dev/about',
-  address: { '@type': 'PostalAddress', addressLocality: 'Sydney', addressCountry: 'AU' },
-  sameAs: [SOCIALS.github, SOCIALS.linkedin, SOCIALS.devto],
-};
-
 export default function AboutPage() {
   return (
     <MainLayout>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(personLd) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(ABOUT_PROFILE_LD) }}
       />
       <div className="mx-auto w-full max-w-3xl px-6 py-16 space-y-14">
         {/* Intro */}
