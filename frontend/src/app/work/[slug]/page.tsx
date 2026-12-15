@@ -32,6 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Luis Faria',
       type: 'article',
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: cs.title,
+      description: cs.tagline,
+    },
   };
 }
 
