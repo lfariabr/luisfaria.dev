@@ -5,7 +5,7 @@ import { ArticleContent } from '@/components/articles/ArticleContent';
 import { fetchGql } from '@/lib/graphql/fetchGql';
 import { ARTICLE_BY_SLUG_QUERY } from '@/lib/graphql/queries/server.queries';
 import type { Article } from '@/lib/graphql/types/article.types';
-import { buildDescription, resolveOgImage, sanitizeJsonLd } from '@/lib/seo/metadata';
+import { buildDescription, OG_LOCALE, resolveOgImage, sanitizeJsonLd } from '@/lib/seo/metadata';
 
 const SITE_URL = 'https://luisfaria.dev';
 
@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: `${SITE_URL}/articles/${article.slug}`,
       siteName: 'Luis Faria',
+      locale: OG_LOCALE,
       type: 'article',
       publishedTime: article.createdAt,
       modifiedTime: article.updatedAt,

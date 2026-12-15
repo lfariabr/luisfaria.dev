@@ -17,44 +17,10 @@ import { LatestWritingSection } from "@/components/sections/LatestWritingSection
 import { OffTheClockSection } from "@/components/sections/OffTheClockSection";
 import { TimelineSection } from "@/components/sections/TimelineSection";
 import { sanitizeJsonLd } from '@/lib/seo/metadata';
+import { PERSON_LD, WEBSITE_LD } from '@/lib/seo/person';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://luisfaria.dev' },
-};
-
-const personLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Luis Faria',
-  jobTitle: 'Senior Software Engineer',
-  url: 'https://luisfaria.dev',
-  sameAs: [
-    'https://github.com/lfariabr',
-    'https://linkedin.com/in/luisfariabr',
-    'https://x.com/luisfariabr',
-  ],
-};
-
-const websiteLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Luis Faria',
-  url: 'https://luisfaria.dev',
-  description:
-    'Portfolio of Luis Faria, a senior software engineer in Sydney: a parent portal used by 2,000 families, school data systems, and applied ML.',
-};
-
-const organizationLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Luis Faria',
-  url: 'https://luisfaria.dev',
-  logo: 'https://luisfaria.dev/og-default.png',
-  sameAs: [
-    'https://github.com/lfariabr',
-    'https://linkedin.com/in/luisfariabr',
-    'https://x.com/luisfariabr',
-  ],
 };
 
 type Post = { title: string; url: string; publishedAt: string };
@@ -83,15 +49,11 @@ export default async function Home() {
     <MainLayout>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(personLd) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(PERSON_LD) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(websiteLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(organizationLd) }}
+        dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(WEBSITE_LD) }}
       />
       <div className="relative isolate flex flex-col items-center overflow-x-clip bg-background">
         <div aria-hidden="true" className="bg-hero-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px]" />

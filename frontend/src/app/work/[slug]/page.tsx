@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { MainLayout } from '@/components/layouts/MainLayout';
 import { CASE_STUDIES, getCaseStudy } from '@/content/caseStudies';
-import { sanitizeJsonLd } from '@/lib/seo/metadata';
+import { OG_LOCALE, sanitizeJsonLd } from '@/lib/seo/metadata';
+import { PERSON_ID } from '@/lib/seo/person';
 
 const SITE_URL = 'https://luisfaria.dev';
 
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: cs.tagline,
       url: `${SITE_URL}/work/${cs.slug}`,
       siteName: 'Luis Faria',
+      locale: OG_LOCALE,
       type: 'article',
     },
     twitter: {
@@ -60,7 +62,8 @@ export default async function CaseStudyPage({ params }: Props) {
     headline: cs.title,
     description: cs.tagline,
     url: `${SITE_URL}/work/${cs.slug}`,
-    author: { '@type': 'Person', name: 'Luis Faria' },
+    author: { '@type': 'Person', '@id': PERSON_ID, name: 'Luis Faria', url: SITE_URL },
+    inLanguage: 'en-AU',
   };
 
   return (
