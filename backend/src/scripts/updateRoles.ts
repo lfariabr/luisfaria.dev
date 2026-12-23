@@ -1,11 +1,14 @@
-import mongoose from 'mongoose';
-import User, { UserRole } from '../models/User';
+import mongoose, { QueryFilter } from 'mongoose';
+import User, { IUser, UserRole } from '../models/User';
 import config from '../config/config';
 
 /**
  * Script to migrate existing users to the new role format
  * and make a specific user an admin by email
  */
+// Legacy documents hold role strings that are not in UserRole, so the filter is cast.
+const legacyRole = (role: string) => ({ role }) as unknown as QueryFilter<IUser>;
+
 async function migrateRoles() {
   try {
     // Connect to MongoDB
@@ -14,21 +17,21 @@ async function migrateRoles() {
 
     // Migrate all users with role 'ADMIN' to 'ADMIN'
     const adminResult = await User.updateMany(
-      { role: 'ADMIN' },
+      legacyRole('ADMIN'),
       { $set: { role: UserRole.ADMIN } }
     );
     console.log(`Updated ${adminResult.modifiedCount} admin users`);
 
     // Migrate all users with role 'USER' to 'USER'
     const userResult = await User.updateMany(
-      { role: 'user' },
+      legacyRole('user'),
       { $set: { role: UserRole.USER } }
     );
     console.log(`Updated ${userResult.modifiedCount} regular users`);
 
     // Migrate editor users if any exist
     const editorResult = await User.updateMany(
-      { role: 'editor' },
+      legacyRole('editor'),
       { $set: { role: UserRole.EDITOR } }
     );
     console.log(`Updated ${editorResult.modifiedCount} editor users`);
@@ -38,7 +41,7 @@ async function migrateRoles() {
     const userToAdmin = await User.findOneAndUpdate(
       { email: adminEmail },
       { $set: { role: UserRole.ADMIN } },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (userToAdmin) {

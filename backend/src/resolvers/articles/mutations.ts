@@ -18,7 +18,7 @@ export const articleMutations = {
     return await Article.findByIdAndUpdate(
       id,
       { $set: input },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
   },
   
@@ -42,7 +42,7 @@ export const articleMutations = {
           publishedAt: new Date()
         } 
       },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
   },
   
@@ -58,7 +58,7 @@ export const articleMutations = {
         },
         $unset: { publishedAt: "" }
       },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
   },
 };

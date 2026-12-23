@@ -76,7 +76,7 @@ export const pinMutations = {
         Pin.findByIdAndUpdate(
           pinId,
           { ...(Object.keys($set).length > 0 && { $set }), ...(Object.keys($unset).length > 0 && { $unset }) },
-          { new: true, runValidators: true }
+          { returnDocument: 'after', runValidators: true }
         ),
       'updatePin'
     );

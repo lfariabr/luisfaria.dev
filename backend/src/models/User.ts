@@ -48,16 +48,12 @@ const UserSchema: Schema = new Schema(
 );
 
 // Hash password before saving
-UserSchema.pre('save', async function(this: IUser & Document, next) {
-  if (!this.isModified('password')) return next();
-  
-  try {
-    const salt = await bcrypt.genSalt(10);
-    this.password = await bcrypt.hash(this.password as string, salt);
-    next();
-  } catch (error) {
-    next(error as Error);
-  }
+UserSchema.pre('save', async function(this: IUser & Document) {
+  if (!this.isModified('password')) return;
+
+  // A rejected hash rejects the save: mongoose 9 hooks are promise-based, with no next().
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password as string, salt);
 });
 
 // Method to compare password

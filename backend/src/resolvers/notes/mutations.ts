@@ -83,7 +83,7 @@ export const noteMutations = {
 
     const note = await withNotesErrorHandling(
       () =>
-        Note.findOneAndUpdate({ _id: id, userId }, { $set: updatePayload }, { new: true, runValidators: true }),
+        Note.findOneAndUpdate({ _id: id, userId }, { $set: updatePayload }, { returnDocument: 'after', runValidators: true }),
       'updateNote'
     );
 
