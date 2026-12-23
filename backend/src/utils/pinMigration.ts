@@ -43,7 +43,7 @@ export async function migratePins({ dryRun }: { dryRun: boolean }): Promise<PinM
   }
 
   if (negativeAmounts > 0) {
-    const result = await Pin.updateMany({ amount: { $lt: 0 } }, [{ $set: { amount: { $abs: '$amount' } } }]);
+    const result = await Pin.updateMany({ amount: { $lt: 0 } }, [{ $set: { amount: { $abs: '$amount' } } }], { updatePipeline: true });
     report.amountsFlipped = result.modifiedCount;
   }
 

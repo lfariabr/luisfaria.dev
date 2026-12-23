@@ -36,11 +36,10 @@ const ArticleSchema: Schema = new Schema(
 );
 
 // Middleware to set publishedAt when published becomes true
-ArticleSchema.pre('save', function(next) {
+ArticleSchema.pre('save', function() {
   if (this.isModified('published') && this.published && !this.publishedAt) {
     this.publishedAt = new Date();
   }
-  next();
 });
 
 export default mongoose.model<IArticle>('Article', ArticleSchema);

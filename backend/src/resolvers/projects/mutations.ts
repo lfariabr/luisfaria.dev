@@ -60,7 +60,7 @@ export const projectMutations = {
     return await Project.findByIdAndUpdate(
       id,
       { $set: input },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
   },
   
