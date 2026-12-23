@@ -1,5 +1,5 @@
 // ### connect to db via terminal
-// mongosh "mongodb+srv://<user>:<pass>@portfolio.axihhnv.mongodb.net/portfolio?retryWrites=true&w=majority"
+// mongosh "mongodb+srv://<user>:<pass>@<cluster-host>/portfolio?retryWrites=true&w=majority"
 
 // ### useful commands
 // show dbs
