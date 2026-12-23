@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { OG_LOCALE } from '@/lib/seo/metadata';
 
 const description =
   'Case studies by Luis Faria - problem → approach → stack → outcome across data engineering, software, automation, and AI.';
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description,
     url: 'https://luisfaria.dev/work',
     siteName: 'Luis Faria',
+    locale: OG_LOCALE,
     type: 'website',
   },
   twitter: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { resolveOgImage } from '@/lib/seo/metadata';
+import { OG_LOCALE, resolveOgImage } from '@/lib/seo/metadata';
 
 const ogImage = resolveOgImage();
 
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
       'Chat with Luis Faria\'s AI assistant to explore engineering experience and technical expertise.',
     url: 'https://luisfaria.dev/chatbot',
     siteName: 'Luis Faria',
+    locale: OG_LOCALE,
     type: 'website',
     images: [{ url: ogImage, width: 1200, height: 630, alt: 'Luis Faria AI assistant' }],
   },

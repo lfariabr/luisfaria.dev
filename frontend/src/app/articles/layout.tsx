@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { resolveOgImage } from '@/lib/seo/metadata';
+import { OG_LOCALE, resolveOgImage } from '@/lib/seo/metadata';
 
 const ogImage = resolveOgImage();
 
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
       'Technical articles on software engineering, web development, system architecture, and modern technologies.',
     url: 'https://luisfaria.dev/articles',
     siteName: 'Luis Faria',
+    locale: OG_LOCALE,
     type: 'website',
     images: [{ url: ogImage, width: 1200, height: 630, alt: 'Luis Faria articles' }],
   },

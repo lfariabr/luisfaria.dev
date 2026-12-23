@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { OG_LOCALE } from '@/lib/seo/metadata'
 
 const siteUrl = 'https://luisfaria.dev'
 
@@ -15,13 +16,12 @@ export const defaultMetadata: Metadata = {
     description: 'Ten years of shipping software that real people depend on.',
     url: siteUrl,
     siteName: 'Luis Faria',
-    locale: 'en_US',
+    locale: OG_LOCALE,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Luis Faria | Senior Software Engineer',
     description: 'Ten years of shipping software that real people depend on.',
-    creator: '@luisfariabr',
   },
 }
