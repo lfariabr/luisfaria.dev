@@ -507,6 +507,17 @@ jobs:
             
             echo "✅ All health checks passed!"
 
+      # The embed carries only the commit's first line: the full message buried other
+      # notifications in the channel (#554).
+      - name: Summarise the commit for Discord
+        id: commit
+        if: always()
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          echo "title=${MESSAGE%%$'\n'*}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
       - name: Notify Discord - Success
         if: success()
         uses: sarisia/actions-status-discord@v1
@@ -514,10 +525,10 @@ jobs:
           webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
           status: success
           title: "✅ Deploy Successful"
-          description: |
-            **Commit:** `${{ github.sha }}`
-            **Author:** ${{ github.actor }}
-            **Message:** ${{ github.event.head_commit.message }}
+          url: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+          description: "`${{ steps.commit.outputs.short_sha }}` ${{ steps.commit.outputs.title }}"
+          nocontext: true
+          noprefix: true
           color: 0x00ff00
 
       - name: Notify Discord - Failure
@@ -527,10 +538,10 @@ jobs:
           webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
           status: failure
           title: "❌ Deploy Failed"
+          url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           description: |
-            **Commit:** `${{ github.sha }}`
-            **Author:** ${{ github.actor }}
-            **Message:** ${{ github.event.head_commit.message }}
-            
-            Check GitHub Actions for details.
+            `${{ steps.commit.outputs.short_sha }}` ${{ steps.commit.outputs.title }}
+            [Open the failed run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          nocontext: true
+          noprefix: true
           color: 0xff0000
